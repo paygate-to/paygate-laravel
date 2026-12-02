@@ -14,14 +14,14 @@ final class ServiceProviderTest extends TestCase
 {
     public function test_client_is_a_configured_singleton(): void
     {
-        $this->app['config']->set('paygate.api_domain', 'api-myshop-1a2b3c.paygate.to');
+        $this->app['config']->set('paygate.api_domain', 'api-myshop-0123456789abcdef01234567.paygate.to');
         $this->app->forgetInstance(Client::class);
 
         $client = $this->app->make(Client::class);
         $this->assertSame($client, $this->app->make('paygate'));
         $this->assertSame($client, PayGate::getFacadeRoot());
-        $this->assertSame('api-myshop-1a2b3c.paygate.to', PayGate::getApiDomain());
-        $this->assertSame('checkout.paygate.to', PayGate::getCheckoutDomain());
+        $this->assertSame('api-myshop-0123456789abcdef01234567.paygate.to', PayGate::getApiDomain());
+        $this->assertSame('', PayGate::getCheckoutDomain());
     }
 
     public function test_configured_keys_are_added_next_to_the_bundled_key(): void

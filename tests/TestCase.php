@@ -58,6 +58,7 @@ abstract class TestCase extends BaseTestCase
         $app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
         $app['config']->set('app.key', 'base64:' . base64_encode(str_repeat('k', 32)));
         $app['config']->set('app.url', static::APP_URL);
+        $app['config']->set('paygate.api_domain', 'api-test8585859-0123456789abcdef01234567.paygate.to');
         $app['config']->set('paygate.public_keys', ['test' => self::$publicKey]);
 
         return $app;

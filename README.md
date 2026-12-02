@@ -35,10 +35,13 @@ composer require paygate-to/paygate-laravel
 php artisan vendor:publish --tag=paygate-config   # optional: config/paygate.php
 ```
 
-The service provider and the `PayGate` facade are registered automatically. Add your payout wallets to `.env`:
+The service provider and the `PayGate` facade are registered automatically. Add your PayGate connection and payout wallets to `.env`:
 
 ```dotenv
 APP_URL=https://shop.example
+
+PAYGATE_API_DOMAIN=api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to   # required: your dedicated endpoint or own API domain
+PAYGATE_CHECKOUT_DOMAIN=checkout.yourshop.com                          # your own domain, for hosted payment pages
 
 PAYGATE_USDC_WALLET=0xYourPolygonUsdcWallet      # card payouts (USDC on Polygon)
 PAYGATE_EVM_WALLET=0xYourEvmWallet               # crypto: ETH, USDT, USDC on EVM networks
@@ -169,8 +172,8 @@ Callback routes are GET requests, so Laravel's CSRF protection does not apply to
 
 | Key | `.env` | Default | Meaning |
 |---|---|---|---|
-| `api_domain` | `PAYGATE_API_DOMAIN` | `api.paygate.to` | Your free dedicated API endpoint ([guide](https://paygate.to/white-label-api-custom-domain-guide/)). |
-| `checkout_domain` | `PAYGATE_CHECKOUT_DOMAIN` | `checkout.paygate.to` | Your white-label checkout domain. |
+| `api_domain` | `PAYGATE_API_DOMAIN` | none (required) | Your free dedicated API endpoint (`api-….paygate.to`, [guide](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint)) or your own API domain. The shared `api.paygate.to` no longer accepts requests. |
+| `checkout_domain` | `PAYGATE_CHECKOUT_DOMAIN` | none | Your own white-label checkout domain, required for hosted payment pages. PayGate addresses such as `checkout.paygate.to` are not accepted. |
 | `wallets.*` | `PAYGATE_*_WALLET` | empty | Payout wallets: `usdc_polygon` for cards, one per network for crypto. If you published the config before XRP support, add `'xrp' => env('PAYGATE_XRP_WALLET'),` to `wallets`. |
 | `callback_secret` | `PAYGATE_CALLBACK_SECRET` | derived from `APP_KEY` | Secret for order tokens. Changing it (or `APP_KEY`) invalidates callback URLs of unpaid orders. |
 | `public_keys` | – | `[]` | Extra PayGate.to public keys, see below. |

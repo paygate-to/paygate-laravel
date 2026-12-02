@@ -3,12 +3,14 @@
 return [
 
     /*
-    | Your free dedicated API endpoint (api-yourshop-1a2b3c.paygate.to). Empty = api.paygate.to.
+    | Required. Your free dedicated API endpoint (api-yourshop-1a2b3c4d5e6f7a8b9c0d1e2f.paygate.to) or your
+    | own API domain. The shared api.paygate.to no longer accepts requests.
     */
     'api_domain' => env('PAYGATE_API_DOMAIN'),
 
     /*
-    | Your white-label checkout domain. Empty = checkout.paygate.to.
+    | Your own white-label checkout domain, required for hosted payment pages (checkout.yourdomain.com).
+    | PayGate addresses such as checkout.paygate.to are not accepted.
     */
     'checkout_domain' => env('PAYGATE_CHECKOUT_DOMAIN'),
 

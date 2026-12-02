@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.0 - 2026-12-02
+
+- Breaking: `PAYGATE_API_DOMAIN` is required (your free dedicated API endpoint or your own API domain) and `PAYGATE_CHECKOUT_DOMAIN` must be your own domain. The shared api.paygate.to and checkout.paygate.to no longer accept requests. Requires paygate-php 2.0, which enforces this; the config comments no longer mention them as defaults.
+- Hosted payment links (`PayGate::card()->paymentUrl()`, `PayGate::crypto()->hostedPaymentUrl()`) pass your checkout domain to the hosted page (paygate-php 2.0), so they also work when your checkout domain is a reverse proxy on your own server.
+
 ## 1.1.0 - 2026-11-14
 
 - Native XRP on the XRP Ledger: set `PAYGATE_XRP_WALLET` (`r…`, `r…?dt=TAG` with a destination tag, or an X-address) and the hosted multi-coin page offers XRP. Requires paygate-php 1.2 or later. If you published `config/paygate.php`, add `'xrp' => env('PAYGATE_XRP_WALLET'),` to its `wallets`.

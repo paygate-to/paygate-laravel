@@ -173,7 +173,7 @@ Callback routes are GET requests, so Laravel's CSRF protection does not apply to
 | Key | `.env` | Default | Meaning |
 |---|---|---|---|
 | `api_domain` | `PAYGATE_API_DOMAIN` | none (required) | Your free dedicated API endpoint (`api-….paygate.to`, [guide](https://paygate.to/white-label-api-custom-domain-guide/#dedicated-endpoint)) or your own API domain. The shared `api.paygate.to` no longer accepts requests. |
-| `checkout_domain` | `PAYGATE_CHECKOUT_DOMAIN` | none | Your own white-label checkout domain, required for hosted payment pages. PayGate addresses such as `checkout.paygate.to` are not accepted. |
+| `checkout_domain` | `PAYGATE_CHECKOUT_DOMAIN` | none | Your own white-label checkout domain, required for hosted payment pages. PayGate addresses such as `checkout.paygate.to` are not accepted. No domain name? Use the free `workers.dev` address of a Cloudflare worker ([no-domain setup](https://paygate.to/white-label-api-custom-domain-guide/#no-domain)). |
 | `wallets.*` | `PAYGATE_*_WALLET` | empty | Payout wallets: `usdc_polygon` for cards, one per network for crypto. If you published the config before XRP support, add `'xrp' => env('PAYGATE_XRP_WALLET'),` to `wallets`. |
 | `callback_secret` | `PAYGATE_CALLBACK_SECRET` | derived from `APP_KEY` | Secret for order tokens. Changing it (or `APP_KEY`) invalidates callback URLs of unpaid orders. |
 | `public_keys` | – | `[]` | Extra PayGate.to public keys, see below. |
